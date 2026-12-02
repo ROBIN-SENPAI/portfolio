@@ -38,7 +38,7 @@ const capabilities = [
         Models that <It>hold up.</It>
       </>
     ),
-    body: "Prompt injection, jailbreaks and guardrails. Learning how language models fail so the systems built on them can be trusted.",
+    body: "Prompt injection, jailbreaks and guardrails — studying how language models fail so the systems built on them can be trusted.",
     tags: ["PROMPT INJECTION", "AI RED TEAMING", "GUARDRAILS"],
   },
   {
@@ -136,9 +136,11 @@ const marquee = ["AI", "ذَكاء اصطناعي", "LLMs", "Android", "تَطب
 function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: "-40px" })
-  const [n, setN] = useState(0)
+  const [n, setN] = useState(value)
   useEffect(() => {
     if (!inView) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    setN(0)
     const start = performance.now()
     let raf = 0
     const tick = (t: number) => {
@@ -553,7 +555,7 @@ export default function V2() {
                     </div>
                     <dl className="mt-7 text-sm">
                       {[
-                        ["Role", "Software developer"],
+                        ["Role", "AI developer"],
                         ["Also", "Cybersecurity researcher"],
                         ["Founder", "Senpai Academy"],
                         ["Focus", "AI · LLMs · agents"],

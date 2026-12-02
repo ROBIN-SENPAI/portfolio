@@ -7,7 +7,7 @@ import { ReactLenis, useLenis } from "lenis/react"
 import { ParticleName } from "./particles"
 import { DustCanvas } from "./dust"
 import { Note, Sticker, Wavy, CursorRing, Magic } from "./extras"
-import { Github, Send, ShieldCheck } from "lucide-react"
+import { Github, Send, ShieldCheck, Mail, FileDown } from "lucide-react"
 import { Frame, FigDial, FigBook, FigBridge, FigApps, FigShield, FigGraph, FigStudy, FigAcademy, FigKeys, FigSeal, StepIcon, FigRipple, FigTrain, FigTerm } from "./figures"
 
 const INK = "#14213d"
@@ -65,6 +65,7 @@ const work = [
     body: "Speak your language and hear the other person in yours. Live conversation translation across 29 languages, with 990 ready phrases and a 197-country guide that work offline. Free on Android.",
     rows: [
       ["LANGUAGES", "29"],
+      ["MODES", "Live conversation · group rooms · image text"],
       ["OFFLINE", "990 phrases · 197-country guide"],
       ["PLATFORM", "Android"],
       ["PRICE", "Free"],
@@ -92,31 +93,33 @@ const platforms = [
   {
     name: "Senpai Academy",
     fig: <FigBook />,
-    body: "The main educational hub for cybersecurity students — guides, roadmaps and Arabic study resources.",
+    body: "An Arabic cybersecurity education platform — structured courses, technical guides and curated GitHub repositories.",
     href: "https://academysenpai.com/",
     tags: ["EDUCATION", "HUB"],
   },
   {
     name: "Senpai Type",
     fig: <FigKeys />,
-    body: "A clean typing practice platform built for the community.",
+    body: "An interactive Linux and Kali training platform — 60+ structured stages, 3,700+ commands, a timed speed mode with live WPM, and XP with achievement streaks.",
     href: "https://senpai-type.pages.dev/",
-    tags: ["WEB", "PRACTICE"],
+    tags: ["WEB", "LINUX", "KALI"],
   },
 ]
 
-const certs = [
-  ["CRTOM", "Certified Red Team Operations Management", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/d657f0cea24f0a01"],
-  ["CCEP", "Certified Cybersecurity Educator Professional", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/f0bca6d0009ba4a4"],
-  ["CLLMSE", "Certified LLM Security Expert", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/9b6a7262b25aa53c"],
-  ["CTIGA", "Certified Threat Intelligence & Governance Analyst", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/b8450d92d9436a88"],
-  ["CLLMSP", "Certified LLM Security Professional", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/390ef6e2fcffb8ef"],
-  ["CCPP", "Certified C++ Practitioner Professional", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/8123078bdedc5980"],
-  ["CECB", "Certified Encryption and Cryptography Beginners", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/6fe91601f35c090a"],
-  ["CHTAP", "Certified Human Trafficking Awareness Professional", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/9ef3043a12d06c4d"],
-  ["CSCRB", "Certified Security Code Review Beginners", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/592dd1205b5e4acd"],
-  ["CCF", "Certified Cybersecurity Foundations", "Hackviser", "https://hackviser.com/verify?id=HV-CORE-GO4EUP42"],
+const certs: [string, string, string, string, string][] = [
+  ["CRTOM", "Certified Red Team Operations Management", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/d657f0cea24f0a01", "ADVANCED"],
+  ["CCEP", "Certified Cybersecurity Educator Professional", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/f0bca6d0009ba4a4", "PROFESSIONAL"],
+  ["CLLMSE", "Certified LLM Security Expert", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/9b6a7262b25aa53c", "ADVANCED"],
+  ["CTIGA", "Certified Threat Intelligence & Governance Analyst", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/b8450d92d9436a88", "ADVANCED"],
+  ["CLLMSP", "Certified LLM Security Professional", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/390ef6e2fcffb8ef", "INTERMEDIATE"],
+  ["CSCRB", "Certified Security Code Review Beginners", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/592dd1205b5e4acd", "BEGINNERS"],
+  ["CCPP", "Certified C++ Practitioner Professional", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/8123078bdedc5980", "INTERMEDIATE"],
+  ["CECB", "Certified Encryption and Cryptography Beginners", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/6fe91601f35c090a", "FOUNDATION"],
+  ["CHTAP", "Certified Human Trafficking Awareness Professional", "Red Team Leaders", "https://courses.redteamleaders.com/exam-completion/9ef3043a12d06c4d", "FOUNDATION"],
+  ["CCF", "Certified Cybersecurity Foundations", "Hackviser", "https://hackviser.com/verify?id=HV-CORE-GO4EUP42", "CORE"],
 ]
+
+const selectedCerts = ["CLLMSE", "CLLMSP", "CRTOM", "CTIGA", "CCEP", "CSCRB"]
 
 const story = [
   ["01", "Security", "Started with cybersecurity — Active Directory, red teaming and a habit of breaking things to understand them."],
@@ -523,6 +526,10 @@ export default function V2() {
                 Hi, I&apos;m <It>Mohammed</It>
                 <span style={{ color: CORAL }}>.</span>
               </h1>
+              <p className="mt-5 font-mono text-[11px] tracking-[0.2em] opacity-60 md:text-xs">AI ENGINEER · LLM DEVELOPMENT · CYBERSECURITY RESEARCH</p>
+              <a href="/portfolio/Mohammed-Baqir-CV.pdf" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] tracking-[0.2em] transition-colors hover:bg-[#14213d] hover:text-[#f1ece1]" style={{ borderColor: `${INK}55` }}>
+                <FileDown className="h-4 w-4" /> DOWNLOAD CV
+              </a>
               <ScrollWords
                 className="mt-8 max-w-2xl font-[family-name:var(--font-serif)] text-3xl leading-[1.12] md:text-5xl"
                 parts={[
@@ -555,7 +562,7 @@ export default function V2() {
                     </div>
                     <dl className="mt-7 text-sm">
                       {[
-                        ["Role", "AI developer"],
+                        ["Role", "AI engineer"],
                         ["Also", "Cybersecurity researcher"],
                         ["Founder", "Senpai Academy"],
                         ["Focus", "AI · LLMs · agents"],
@@ -809,13 +816,15 @@ export default function V2() {
             <div className="grid gap-6 md:grid-cols-2">
               {[
                 {
-                  name: "AI Model Training & Evaluation",
-                  body: "Training and evaluating language models, and testing ways to improve the quality of AI-generated text.",
+                  name: "Human-Like Writing Model (Qwen 8B)",
+                  status: "IN DEVELOPMENT · FINAL STAGE",
+                  body: "Fine-tuning a Qwen 8B model on a curated, domain-diverse dataset built from open-access research papers, evaluated against AI-text detection platforms and explored with Direct Preference Optimization.",
                   fig: <FigTrain />,
                 },
                 {
                   name: "Cybersecurity Tools & Automation",
-                  body: "Tools and scripts that automate technical tasks and help analyze security environments.",
+                  status: "IN DEVELOPMENT",
+                  body: "Telegram bots and automation tools that simplify cybersecurity concepts, support practical learning and streamline technical workflows.",
                   fig: <FigTerm />,
                 },
               ].map((p) => (
@@ -824,7 +833,7 @@ export default function V2() {
                     <Frame>{p.fig}</Frame>
                     <div>
                       <p className="font-mono text-[11px] tracking-[0.25em]" style={{ color: CORAL }}>
-                        IN DEVELOPMENT
+                        {p.status}
                       </p>
                       <h3 className="mt-3 text-2xl font-bold tracking-tight md:min-h-[2.45em] md:text-3xl">{p.name}</h3>
                       <p className="mt-3 leading-relaxed opacity-70">{p.body}</p>
@@ -911,32 +920,43 @@ export default function V2() {
             </div>
           </div>
           <div>
-            {certs.map(([ac, title, issuer, href], i) => (
-              <Reveal key={ac} delay={Math.min(i, 5) * 0.03}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 py-5 md:grid-cols-[110px_1fr_160px_auto] md:gap-8"
-                  style={{ borderTop: `1px solid ${INK}22` }}
-                >
-                  <span className="font-mono text-xs tracking-[0.2em] md:text-sm" style={{ color: CORAL }}>
-                    {ac}
-                  </span>
-                  <span className="text-base font-medium leading-snug transition-transform duration-300 group-hover:translate-x-1 md:text-xl">
-                    {title}
-                    {ac.startsWith("CLLMS") && (
-                      <span className="ml-3 inline-block rounded-full px-2 py-0.5 align-middle font-mono text-[9px] font-bold tracking-widest" style={{ background: CORAL, color: "#fff" }}>
-                        AI
+            {[
+              ["SELECTED CERTIFICATIONS", certs.filter((c) => selectedCerts.includes(c[0]))],
+              ["ADDITIONAL CERTIFICATES", certs.filter((c) => !selectedCerts.includes(c[0]))],
+            ].map(([heading, list]) => (
+              <div key={heading as string} className="mb-10">
+                <p className="mb-4 font-mono text-[11px] tracking-[0.25em]" style={{ color: CORAL }}>
+                  {heading as string}
+                </p>
+                {(list as typeof certs).map(([ac, title, issuer, href, level], i) => (
+                  <Reveal key={ac} delay={Math.min(i, 5) * 0.03}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 py-5 md:grid-cols-[110px_1fr_160px_auto] md:gap-8"
+                      style={{ borderTop: `1px solid ${INK}22` }}
+                    >
+                      <span className="font-mono text-xs tracking-[0.2em] md:text-sm" style={{ color: CORAL }}>
+                        {ac}
                       </span>
-                    )}
-                  </span>
-                  <span className="hidden font-mono text-[11px] tracking-[0.15em] opacity-50 md:block">{issuer.toUpperCase()}</span>
-                  <ArrowUpRight className="h-5 w-5 opacity-50 transition-opacity group-hover:opacity-100" />
-                </a>
-              </Reveal>
+                      <span className="text-base font-medium leading-snug transition-transform duration-300 group-hover:translate-x-1 md:text-xl">
+                        {title}
+                        <span className="mt-1 block font-mono text-[11px] font-normal tracking-[0.15em] opacity-50 md:hidden">{level}</span>
+                        {ac.startsWith("CLLMS") && (
+                          <span className="ml-3 inline-block rounded-full px-2 py-0.5 align-middle font-mono text-[9px] font-bold tracking-widest" style={{ background: CORAL, color: "#fff" }}>
+                            AI
+                          </span>
+                        )}
+                      </span>
+                      <span className="hidden font-mono text-[11px] tracking-[0.15em] opacity-50 md:block">{issuer.toUpperCase()}<br />{level}</span>
+                      <ArrowUpRight className="h-5 w-5 opacity-50 transition-opacity group-hover:opacity-100" />
+                    </a>
+                  </Reveal>
+                ))}
+                <div style={{ borderTop: `1px solid ${INK}22` }} />
+              </div>
             ))}
-            <div style={{ borderTop: `1px solid ${INK}22` }} />
           </div>
         </div>
       </section>
@@ -1027,6 +1047,8 @@ export default function V2() {
               ["01", "GitHub", "@ROBIN-SENPAI", "https://github.com/ROBIN-SENPAI", Github],
               ["02", "Telegram", "Senpai Academy channel", "https://t.me/SENPAI_ACADMEY", Send],
               ["03", "TryHackMe", "ROBiN", "https://tryhackme.com/p/ROBiN", ShieldCheck],
+              ["04", "Email", "m.baqir.firas@gmail.com", "mailto:m.baqir.firas@gmail.com", Mail],
+              ["05", "Download CV", "Mohammed Baqir — CV (PDF)", "/portfolio/Mohammed-Baqir-CV.pdf", FileDown],
             ].map(([no, k, v, href, Icon]) => {
               const I = Icon as typeof Github
               return (

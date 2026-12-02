@@ -25,7 +25,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "MBF Portfolio",
   description:
-    "Building with AI. Securing what it builds. Software developer, cybersecurity researcher and founder of Senpai Academy.",
+    "AI engineer working on LLM development and cybersecurity research. Founder of Senpai Academy, an Arabic cybersecurity education platform.",
   generator: "v0.app",
   metadataBase: new URL("https://robin-senpai.github.io"),
   openGraph: {

@@ -531,16 +531,18 @@ export default function V2() {
                 <FileDown className="h-4 w-4" /> DOWNLOAD CV
               </a>
               <ScrollWords
-                className="mt-8 max-w-2xl font-[family-name:var(--font-serif)] text-3xl leading-[1.12] md:text-5xl"
+                className="mt-8 max-w-3xl font-[family-name:var(--font-serif)] text-3xl leading-[1.12] md:text-5xl"
                 parts={[
-                  ["Building with", false],
-                  ["AI.", true],
-                  ["Securing what", false],
-                  ["it builds.", true],
-                  ["Developer, security practitioner and researcher — making advanced technology accessible in", false],
-                  ["Arabic.", true],
+                  ["Most people choose between building technology and breaking it. I do both", false],
+                  ["on purpose.", true],
                 ]}
               />
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed opacity-80 md:text-xl">
+                By day I train and evaluate language models; by habit I attack them, to learn where they fail before anyone else does. Then I turn what I learn into something Arabic speakers can actually use: apps that translate a conversation in real time across 29 languages, and an academy that teaches cybersecurity in clear Arabic.
+              </p>
+              <p dir="rtl" lang="ar" className="font-ar mt-5 max-w-2xl text-base leading-loose opacity-65 md:text-lg">
+                يختار معظم الناس بين بناء التقنية وكسرها، وأنا أفعل الاثنين عن قصد. أدرّب النماذج اللغوية وأقيّمها، ثم أهاجمها لأعرف أين تفشل قبل أن يعرف غيري. وبعدها أحوّل ما تعلمته إلى شيء يستفيد منه الناطقون بالعربية فعلاً: تطبيقات تترجم المحادثة لحظياً بين 29 لغة، وأكاديمية تعلّم الأمن السيبراني بعربية واضحة.
+              </p>
             </Reveal>
             <Reveal delay={0.15} className="relative min-w-0">
               <Note arrow="down" className="absolute -top-14 left-2 z-10 hidden md:flex">

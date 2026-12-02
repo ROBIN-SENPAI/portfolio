@@ -530,19 +530,27 @@ export default function V2() {
               <a href="/portfolio/Mohammed-Baqir-CV.pdf" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] tracking-[0.2em] transition-colors hover:bg-[#14213d] hover:text-[#f1ece1]" style={{ borderColor: `${INK}55` }}>
                 <FileDown className="h-4 w-4" /> DOWNLOAD CV
               </a>
+              <p className="mt-8 max-w-xl text-xl leading-snug opacity-60 md:text-2xl">Most people choose between building technology and breaking it.</p>
               <ScrollWords
-                className="mt-8 max-w-3xl font-[family-name:var(--font-serif)] text-3xl leading-[1.12] md:text-5xl"
+                className="mt-2 max-w-3xl font-[family-name:var(--font-serif)] text-5xl leading-[1.02] md:text-7xl"
                 parts={[
-                  ["Most people choose between building technology and breaking it. I do both", false],
+                  ["I do both", false],
                   ["on purpose.", true],
                 ]}
               />
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed opacity-80 md:text-xl">
-                By day I train and evaluate language models; by habit I attack them, to learn where they fail before anyone else does. Then I turn what I learn into something Arabic speakers can actually use: apps that translate a conversation in real time across 29 languages, and an academy that teaches cybersecurity in clear Arabic.
-              </p>
-              <p dir="rtl" lang="ar" className="font-ar mt-5 max-w-2xl text-base leading-loose opacity-65 md:text-lg">
-                يختار معظم الناس بين بناء التقنية وكسرها، وأنا أفعل الاثنين عن قصد. أدرّب النماذج اللغوية وأقيّمها، ثم أهاجمها لأعرف أين تفشل قبل أن يعرف غيري. وبعدها أحوّل ما تعلمته إلى شيء يستفيد منه الناطقون بالعربية فعلاً: تطبيقات تترجم المحادثة لحظياً بين 29 لغة، وأكاديمية تعلّم الأمن السيبراني بعربية واضحة.
-              </p>
+              <ol className="mt-10 max-w-2xl">
+                {[
+                  ["TRAIN", "By day I train and evaluate language models."],
+                  ["ATTACK", "By habit I attack them, to learn where they fail before anyone else does."],
+                  ["SHIP", "Then I turn what I learn into something Arabic speakers can actually use: apps that translate a conversation in real time across 29 languages, and an academy that teaches cybersecurity in clear Arabic."],
+                ].map(([k, t], i) => (
+                  <li key={k} className="grid grid-cols-[2.5rem_5.5rem_1fr] items-baseline gap-3 py-4 md:grid-cols-[3rem_6.5rem_1fr]" style={{ borderTop: `1px solid ${INK}22`, borderBottom: i === 2 ? `1px solid ${INK}22` : undefined }}>
+                    <span className="font-mono text-xs" style={{ color: CORAL }}>0{i + 1}</span>
+                    <span className="font-mono text-[11px] tracking-[0.25em] opacity-60">{k}</span>
+                    <span className="text-base leading-relaxed md:text-lg">{t}</span>
+                  </li>
+                ))}
+              </ol>
             </Reveal>
             <Reveal delay={0.15} className="relative min-w-0">
               <Note arrow="down" className="absolute -top-14 left-2 z-10 hidden md:flex">
